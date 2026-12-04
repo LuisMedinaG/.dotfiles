@@ -21,6 +21,8 @@ tap "cormacrelf/tap"
 brew "cormacrelf/tap/dark-notify" # Auto-switch tmux theme on macOS light/dark mode
 brew "mackup"       # App settings backup
 brew "kanata"       # Keyboard remapping daemon
+brew "mas"          # Mac App Store CLI (Xcode)
+brew "node"         # Karabiner build, Claude Code
 
 cask "spaceman"     # Show spaces in menu bar
 
@@ -35,3 +37,4 @@ cask "karabiner-elements"
 cask "bettertouchtool"
 cask "multitouch"
 cask "lunar"
+cask "codex"        # OpenAI Codex CLI

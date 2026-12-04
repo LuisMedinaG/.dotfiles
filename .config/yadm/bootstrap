@@ -10,6 +10,7 @@
 #   01-homebrew.sh  — Install Homebrew + Brewfile packages
 #   02-dotfiles.sh  — Checkout dotfiles, pull latest
 #   03-shell.sh     — fzf setup, create required directories
+#   06-agents.sh    — AI agent CLIs (Claude Code)
 #   04-macos.sh     — macOS defaults (OPT-IN, not run by default)
 #
 # Usage:
@@ -94,6 +95,11 @@ for phase in "$PHASES_DIR"/0[1-3]-*.sh; do
   [ -f "$phase" ] && run_phase "$phase"
 done
 
+# Phase 06: agent CLIs (needs node from phase 01)
+if [ -f "$PHASES_DIR/06-agents.sh" ]; then
+  run_phase "$PHASES_DIR/06-agents.sh"
+fi
+
 # Run linuxbox phase (Linux-specific tooling, opt-in via profile)
 if [ "${DOTFILES_PROFILE}" = "linuxbox" ] && [ -f "$PHASES_DIR/05-linuxbox.sh" ]; then
   run_phase "$PHASES_DIR/05-linuxbox.sh"
@@ -158,6 +164,13 @@ echo ""
 if [ "$(uname -s)" = "Darwin" ]; then
 echo "── Manual steps (macOS permissions) ──"
 echo ""
+# macOS blocks scripted grants (TCC is protected by SIP; only an MDM profile can set them).
+# These links open each pane. Karabiner-Elements also has a link for each one in its own settings.
+echo "  Open the panes:"
+echo "    open 'x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent'     (Input Monitoring)"
+echo "    open 'x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles'        (Full Disk Access)"
+echo "    open 'x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility'   (Accessibility)"
+echo ""
 echo "  System Settings > Privacy & Security > Input Monitoring:"
 echo "    [ ] Karabiner-Elements"
 echo "    [ ] Karabiner-EventViewer"
@@ -178,6 +191,7 @@ if [ "$DOTFILES_PROFILE" = "personal" ]; then
   echo "    [ ] sh ~/.config/yadm/phases/04-macos.sh  (macOS defaults)"
   echo "    [ ] kanata-reload                         (start kanata daemon)"
   echo "    [ ] karabiner-build                       (generate karabiner.json)"
+  echo "    [ ] mas install 497799835                 (Xcode, needs App Store sign-in)"
 fi
 echo ""
 fi  # end Darwin-only manual steps

@@ -22,5 +22,6 @@ brew "ripgrep"      # Search tool (rg)
 brew "eza"          # Modern ls replacement
 brew "zoxide"       # Smarter cd
 brew "neovim"
+brew "node"         # Claude Code
 
 # ZSH plugins are managed by Zinit (plugins/init.zsh) — no Homebrew packages needed
