@@ -31,15 +31,15 @@ if [[ "${1:-}" == "-f" ]]; then
         DIRECTORY_QUERY="$1"
     fi
 
-    CMD_PREFIX='fd --full-path '
     PREVIEW_CMD='bat --color=always {}'
 
     IFS=$'\n' read -d '' -ra selected < <(
-      FZF_DEFAULT_COMMAND="$CMD_PREFIX $(printf '%q' "$INITIAL_QUERY") $DIRECTORY_QUERY" \
+      RFV_QUERY="$INITIAL_QUERY" RFV_DIRECTORY="${DIRECTORY_QUERY:-.}" \
+      FZF_DEFAULT_COMMAND='fd --full-path -- "$RFV_QUERY" "$RFV_DIRECTORY"' \
       fzf --multi \
           --ansi \
           --disabled --query "$INITIAL_QUERY" \
-          --bind "change:reload:sleep 0.1; $CMD_PREFIX {q} $DIRECTORY_QUERY || true" \
+          --bind 'change:reload:sleep 0.1; fd --full-path -- {q} "$RFV_DIRECTORY" || true' \
           --preview "$PREVIEW_CMD" \
           --preview-window 'up,60%,border-bottom,~3'
     ) || true
