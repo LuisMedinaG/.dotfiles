@@ -16,12 +16,23 @@ if ! command -v yadm >/dev/null 2>&1; then
   exit 1
 fi
 
+for rebase_state in rebase-merge rebase-apply; do
+  rebase_path="$(yadm rev-parse --git-path "$rebase_state")"
+  if [ -d "$rebase_path" ]; then
+    echo "Error: a yadm rebase is already in progress." >&2
+    echo "Finish it with 'yadm rebase --continue' or abort it before rerunning phase 02." >&2
+    exit 1
+  fi
+done
+
 echo "Ensuring dotfiles are checked out..."
-yadm checkout 2>/dev/null || yadm checkout -f
+yadm checkout || {
+  checkout_status=$?
+  echo "Error: yadm checkout failed. Review 'yadm status' before retrying." >&2
+  exit "$checkout_status"
+}
 
 echo "Pulling latest changes..."
-# Abort any in-progress rebase before pulling to avoid a half-rebased $HOME state.
-yadm rebase --abort 2>/dev/null || true
 if ! yadm pull --rebase; then
   echo "Error: yadm pull --rebase failed." >&2
   echo "Resolve conflicts in \$HOME, then run: yadm rebase --continue" >&2

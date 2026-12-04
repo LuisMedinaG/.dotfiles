@@ -6,8 +6,6 @@
 # macOS or interactive sudo are skipped automatically.
 
 setup() {
-  load "${BATS_SUPPORT_PATH}/load.bash" 2>/dev/null || true
-  load "${BATS_ASSERT_PATH}/load.bash"  2>/dev/null || true
   PHASES_DIR="$BATS_TEST_DIRNAME/../../.config/yadm/phases"
   export DOTFILES_PROFILE="${DOTFILES_PROFILE:-linuxbox}"
 }
@@ -26,6 +24,78 @@ setup() {
   # (setup() defaults it to linuxbox).
   run timeout 60 env DOTFILES_PROFILE=work sh "$BATS_TEST_DIRNAME/../../.config/yadm/bootstrap" </dev/null
   [ "$status" -ne 124 ]  # 124 = timeout (would have hung)
+}
+
+@test "failed backup stops bootstrap before phase 02" {
+  export HOME="$BATS_TEST_TMPDIR/home"
+  local phases="$HOME/.config/yadm/phases"
+  mkdir -p "$phases"
+  printf 'echo "backup failed" >&2\nexit 42\n' > "$phases/00-backup.sh"
+  printf 'touch "$HOME/phase-02-ran"\n' > "$phases/02-dotfiles.sh"
+
+  run env DOTFILES_PROFILE=work sh "$BATS_TEST_DIRNAME/../../.config/yadm/bootstrap" </dev/null
+
+  [ ! -e "$HOME/phase-02-ran" ]
+  [ "$status" -eq 42 ]
+  [[ "$output" == *"backup failed"* ]]
+  [[ "$output" != *"Bootstrap complete"* ]]
+}
+
+setup_phase_02_repo() {
+  export HOME="$BATS_TEST_TMPDIR/home"
+  export PATH="$BATS_TEST_TMPDIR/bin:$PATH"
+  export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+  mkdir -p "$HOME" "$BATS_TEST_TMPDIR/bin"
+  cat > "$BATS_TEST_TMPDIR/bin/yadm" <<'EOF'
+#!/bin/sh
+if [ "${FAIL_CHECKOUT:-0}" = 1 ] && [ "$#" = 1 ] && [ "$1" = checkout ]; then
+  echo "checkout failed" >&2
+  exit 42
+fi
+exec git -C "$HOME" "$@"
+EOF
+  chmod +x "$BATS_TEST_TMPDIR/bin/yadm"
+  git init -q "$HOME"
+  git -C "$HOME" config user.name Test
+  git -C "$HOME" config user.email test@example.invalid
+  printf 'base\n' > "$HOME/.zshrc"
+  git -C "$HOME" add .zshrc
+  git -C "$HOME" commit -qm base
+}
+
+@test "phase 02 preserves a staged conflict resolution during an active rebase" {
+  setup_phase_02_repo
+  git -C "$HOME" checkout -qb upstream
+  printf 'upstream\n' > "$HOME/.zshrc"
+  git -C "$HOME" commit -qam upstream
+  git -C "$HOME" checkout -qb local HEAD^
+  printf 'local\n' > "$HOME/.zshrc"
+  git -C "$HOME" commit -qam local
+  run git -C "$HOME" rebase --merge upstream
+  [ "$status" -ne 0 ]
+  [ -d "$HOME/.git/rebase-merge" ]
+  printf 'resolved by user\n' > "$HOME/.zshrc"
+  git -C "$HOME" add .zshrc
+
+  run sh "$PHASES_DIR/02-dotfiles.sh"
+
+  [ -d "$HOME/.git/rebase-merge" ]
+  [ "$(git -C "$HOME" show :.zshrc)" = 'resolved by user' ]
+  [ "$(cat "$HOME/.zshrc")" = 'resolved by user' ]
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"rebase is already in progress"* ]]
+}
+
+@test "phase 02 preserves local edits when checkout fails" {
+  setup_phase_02_repo
+  printf 'unsaved local edits\n' > "$HOME/.zshrc"
+
+  run env FAIL_CHECKOUT=1 sh "$PHASES_DIR/02-dotfiles.sh"
+
+  [ "$(cat "$HOME/.zshrc")" = 'unsaved local edits' ]
+  [ "$status" -eq 42 ]
+  [[ "$output" == *"checkout failed"* ]]
+  [[ "$output" != *"Pulling latest changes"* ]]
 }
 
 @test "DOTFILES_PROFILE defaults to 'personal' when unset and non-interactive" {
