@@ -69,6 +69,7 @@ function createMehKeyRule() {
 function createAppQuickAccessRules() {
   return rule('App Quick Access').manipulators([
     withCondition(ifVar(LEADER_VAR, 0))([
+      map('f', 'Meh').to(toApp('Finder')),
       map('g', 'Meh').to(toApp('Google Chrome')),
       map('v', 'Meh').to(toApp('Visual Studio Code')),
       map('i', 'Meh').to(toApp('iTerm')),
