@@ -40,6 +40,7 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 | `Meh + c`   | Claude              |
 | `Meh + d`   | ChatGPT (Codex app) |
 | `Meh + s`   | Simulator           |
+| `Meh + w`   | WhatsApp            |
 | `Meh + x`   | Xcode               |
 
 ### Leader Key System

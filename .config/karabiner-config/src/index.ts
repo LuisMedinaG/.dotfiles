@@ -76,6 +76,7 @@ function createAppQuickAccessRules() {
       map('c', 'Meh').to(toApp('Claude')),
       map('d', 'Meh').to(toApp('ChatGPT')),
       map('s', 'Meh').to(toApp('Simulator')),
+      map('w', 'Meh').to(toApp('WhatsApp')),
       map('x', 'Meh').to(toApp('Xcode')),
     ]),
   ]);
