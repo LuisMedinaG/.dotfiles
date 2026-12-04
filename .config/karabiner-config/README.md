@@ -35,6 +35,11 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 |-------------|---------------------|
 | `Meh + g`   | Google Chrome       |
 | `Meh + v`   | Visual Studio Code  |
+| `Meh + i`   | iTerm               |
+| `Meh + c`   | Claude              |
+| `Meh + d`   | ChatGPT (Codex app) |
+| `Meh + s`   | Simulator           |
+| `Meh + x`   | Xcode               |
 
 ### Leader Key System
 
@@ -45,6 +50,7 @@ Press `Meh + [category]`, then an action key. A notification shows available act
 | Key | App                 |
 |-----|---------------------|
 | `c` | Cisco Secure Client |
+| `d` | Codex CLI (iTerm)   |
 | `f` | Finder              |
 | `g` | Google Chrome       |
 | `i` | iTerm               |
@@ -52,9 +58,10 @@ Press `Meh + [category]`, then an action key. A notification shows available act
 | `n` | Notes               |
 | `o` | Obsidian            |
 | `r` | Reminders           |
-| `s` | Slack               |
+| `s` | Simulator           |
 | `v` | Visual Studio Code  |
 | `w` | WhatsApp            |
+| `x` | Xcode               |
 | `y` | Spotify             |
 | `z` | Zoom.us             |
 | `,` | System Settings     |

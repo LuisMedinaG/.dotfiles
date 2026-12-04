@@ -14,6 +14,15 @@ function toAppleScript(script: string) {
   return to$(`osascript -e '${escapedScript}'`);
 }
 
+/** Open a new iTerm window running the Codex CLI. */
+export function toCodex() {
+  return toAppleScript(`
+tell application "iTerm"
+  activate
+  create window with default profile command "/bin/zsh -ic codex"
+end tell`);
+}
+
 /** @see https://gist.github.com/lancethomps/a5ac103f334b171f70ce2ff983220b4f?permalink_comment_id=4698498#gistcomment-4698498 */
 export function toClearNotifications() {
   return toAppleScript(`

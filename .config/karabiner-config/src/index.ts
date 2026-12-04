@@ -20,7 +20,7 @@ import {
   FromKeyParam,
 } from 'karabiner.ts';
 
-import { genericStaticAction, raycastExt, toSystemSetting } from './utils';
+import { genericStaticAction, raycastExt, toCodex, toSystemSetting } from './utils';
 import type { CategoryMapping } from './types';
 
 import linksData from './links.json';
@@ -39,6 +39,8 @@ function validateStringMap(data: unknown, label: string): { [key: string]: strin
 // Profile configuration
 const PROFILE_NAME = 'Default';
 const LEADER_VAR = 'leader_mode';
+// Pseudo app name in the leader App map. It runs the Codex CLI in iTerm.
+const CODEX = 'Codex CLI';
 
 // Karabiner parameter thresholds (milliseconds)
 const HELD_DOWN_THRESHOLD_MS = 75;
@@ -71,6 +73,9 @@ function createAppQuickAccessRules() {
       map('v', 'Meh').to(toApp('Visual Studio Code')),
       map('i', 'Meh').to(toApp('iTerm')),
       map('c', 'Meh').to(toApp('Claude')),
+      map('d', 'Meh').to(toApp('ChatGPT')),
+      map('s', 'Meh').to(toApp('Simulator')),
+      map('x', 'Meh').to(toApp('Xcode')),
     ]),
   ]);
 }
@@ -83,17 +88,20 @@ function createLeaderKeyRule() {
       name: 'App',
       mapping: {
         c: 'Calendar',
+        d: CODEX,
         f: 'Finder',
         i: 'iTerm',
         g: 'Google Chrome',
         n: 'Notes',
         r: 'Reminders',
+        s: 'Simulator',
         w: 'WhatsApp',
         y: 'Spotify',
         v: 'Visual Studio Code',
+        x: 'Xcode',
         ',': 'System Settings',
       },
-      action: toApp,
+      action: app => (app === CODEX ? toCodex() : toApp(app)),
     },
     l: {
       name: 'Link',
