@@ -131,7 +131,11 @@ function createLeaderKeyRule() {
       name: 'SystemSetting',
       mapping: {
         a: 'Appearance',
-        d: 'Displays',
+        // Opens the Arrange sheet, not only the Displays pane.
+        d: [
+          'x-apple.systempreferences:com.apple.Displays-Settings.extension?arrangementSection',
+          'Displays arrange',
+        ],
         k: 'Keyboard',
         o: 'Dock',
       },

@@ -4,7 +4,9 @@ export function raycastExt(name: string) {
   return to$(`open raycast://extensions/${name}`);
 }
 
+/** Open a legacy prefPane by name, or a full x-apple.systempreferences: URL. */
 export function toSystemSetting(pane: string) {
+  if (pane.startsWith('x-apple.systempreferences:')) return to$(`open "${pane}"`);
   const path = `/System/Library/PreferencePanes/${pane}.prefPane`;
   return to$(`open -b com.apple.systempreferences ${path}`);
 }

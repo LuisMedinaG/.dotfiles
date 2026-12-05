@@ -104,7 +104,7 @@ Defined in `src/links.json`:
 | Key | Pane        |
 |-----|-------------|
 | `a` | Appearance  |
-| `d` | Displays    |
+| `d` | Displays (Arrange sheet) |
 | `k` | Keyboard    |
 | `o` | Dock        |
 
