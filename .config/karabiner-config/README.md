@@ -34,7 +34,6 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 | Key         | App                 |
 |-------------|---------------------|
 | `Meh + g`   | Google Chrome       |
-| `Meh + f`   | Finder              |
 | `Meh + v`   | Visual Studio Code  |
 | `Meh + i`   | iTerm               |
 | `Meh + c`   | Claude              |
