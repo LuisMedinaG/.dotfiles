@@ -17,6 +17,8 @@ import {
   ifVar,
   ifExpression,
   toSetVarExpression,
+  toKey,
+  toNone,
   withMapper,
   FromKeyParam,
 } from 'karabiner.ts';
@@ -67,6 +69,10 @@ const MODIFIER_KEYS = [
   'fn',
 ] as const;
 const QUIT_WINDOW_MS = 300;
+// Home-row key: a shorter press types the letter, a longer hold is the modifier.
+const HRM_HOLD_MS = 200;
+// Home-row key pressed this soon after another key types a plain letter.
+const HRM_STREAK_MS = 150;
 // Leader hint hides after this. The leader stays active until the next key.
 const LEADER_HINT_MS = 10_000;
 
@@ -75,7 +81,10 @@ function main() {
     createMehKeyRule(),
     createLeaderKeyRule(),
     createAppQuickAccessRules(),
+    // After Leader and App rules: their keys win over a home-row tap-hold.
+    createHomeRowModsRule(),
     createQuitGuardRule(),
+    createKeyPressRecorderRule(), // must stay last
   ];
 
   const parameters = {
@@ -110,6 +119,62 @@ function createAppQuickAccessRules() {
       map(2, 'Meh').to(toRecentApp(2)),
       map(3, 'Meh').to(toRecentApp(3)),
     ]),
+  ]);
+}
+
+// Home-row mods, CAGS order (https://precondition.github.io/home-row-mods).
+// Pattern from the Karabiner docs (to_if_held_down, "More advanced example"):
+// - released before HRM_HOLD_MS, nothing else pressed: to_if_alone types the letter
+// - another key pressed before HRM_HOLD_MS (a typing roll): to_if_canceled types the letter first
+// - held past HRM_HOLD_MS: to_if_held_down holds the modifier
+// The delayed action and held-down timers must be equal. If they differ, a key
+// pressed between them loses the letter or types it with the modifier on.
+function createHomeRowModsRule() {
+  const mods = [
+    ['a', 'left_control'],
+    ['s', 'left_option'],
+    ['d', 'left_command'],
+    ['f', 'left_shift'],
+    ['j', 'right_shift'],
+    ['k', 'right_command'],
+    ['l', 'right_option'],
+    [';', 'right_control'],
+  ] as const;
+
+  return rule('Home Row Mods').manipulators(
+    mods.flatMap(([key, modifier]) => [
+      // Typing streak: a plain letter, typed on press, with no tap-hold.
+      map(key, { optional: 'any' }).condition(inStreak).to(key).to(markKeyPress),
+      // No markKeyPress on press: two home-row keys held together must both stay mods.
+      map(key, { optional: 'any' })
+        .toIfAlone([toKey(key, undefined, { halt: true }), markKeyPress])
+        .toIfHeldDown(modifier, undefined, { halt: true })
+        .toDelayedAction(toNone(), toKey(key))
+        .parameters({
+          'basic.to_if_alone_timeout_milliseconds': HRM_HOLD_MS,
+          'basic.to_if_held_down_threshold_milliseconds': HRM_HOLD_MS,
+          'basic.to_delayed_action_delay_milliseconds': HRM_HOLD_MS,
+        }),
+    ]),
+  );
+}
+
+// Typing-streak guard, like kanata's tap-hold-require-prior-idle.
+// A home-row key pressed within HRM_STREAK_MS of the last key press is a plain letter.
+// This stops misfires when you type fast.
+const STREAK_VAR = 'hrm_streak_until';
+const markKeyPress = toSetVarExpression(STREAK_VAR, {
+  expression: `system.now.milliseconds + ${HRM_STREAK_MS}`,
+});
+const inStreak = ifExpression(`${STREAK_VAR} > system.now.milliseconds`);
+
+// Must be the last rule. It sees only keys that no earlier rule changed,
+// records the press time, and sends the key unchanged.
+function createKeyPressRecorderRule() {
+  return rule('Record key press time (home-row streak)').manipulators([
+    map({ any: 'key_code', modifiers: { optional: ['any'] } })
+      .toFromEvent()
+      .to(markKeyPress),
   ]);
 }
 
