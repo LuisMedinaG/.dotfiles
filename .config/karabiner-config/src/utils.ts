@@ -28,6 +28,11 @@ export function toOpenApp(name: string): ToEvent {
   return { software_function: { open_application: { bundle_identifier } } };
 }
 
+// karabiner.ts 1.38 has no type for set_caps_lock_led (Karabiner-Elements 17.0).
+export function toCapsLockLed(state: 'on' | 'off'): ToEvent {
+  return { set_caps_lock_led: state } as unknown as ToEvent;
+}
+
 // karabiner.ts 1.38 has no type for duration_milliseconds (Karabiner-Elements 16.2).
 export function toNotification(id: string, text: string, durationMs: number): ToEvent {
   return { set_notification_message: { id, text, duration_milliseconds: durationMs } } as ToEvent;

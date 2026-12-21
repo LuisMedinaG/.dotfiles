@@ -22,6 +22,7 @@ import {
 import {
   genericStaticAction,
   raycastExt,
+  toCapsLockLed,
   toCodex,
   toNotification,
   toOpenApp,
@@ -101,7 +102,11 @@ function createAppQuickAccessRules() {
 }
 
 function createLeaderKeyRule() {
-  const escapeActions = [toUnsetVar(LEADER_VAR), toRemoveNotificationMessage(LEADER_VAR)];
+  const escapeActions = [
+    toUnsetVar(LEADER_VAR),
+    toRemoveNotificationMessage(LEADER_VAR),
+    toCapsLockLed('off'),
+  ];
 
   const categoryMappings = {
     o: {
@@ -202,7 +207,8 @@ function createLeaderSystem(varName: string, mappings: CategoryMapping, escapeAc
 
         return map(key, 'Meh')
           .toVar(varName, key)
-          .to(toNotification(varName, `${category.name}:\n  ${hint}`, LEADER_HINT_MS));
+          .to(toNotification(varName, `${category.name}:\n  ${hint}`, LEADER_HINT_MS))
+          .to(toCapsLockLed('on')); // LED shows leader mode is active
       }),
     ),
 
