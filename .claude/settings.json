@@ -1,134 +1,349 @@
 {
-  "effortLevel": "medium",
-  "enabledPlugins": {
-    "claude-mem@thedotmack": true,
-    "understand-anything@understand-anything": true
-  },
   "env": {
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
   },
-  "extraKnownMarketplaces": {
-    "understand-anything": {
-      "source": {
-        "repo": "Egonex-AI/Understand-Anything",
-        "source": "github"
-      }
-    }
+  "permissions": {
+    "allow": [
+      "mcp__lean-ctx__ctx_call",
+      "mcp__lean-ctx__ctx_callgraph",
+      "mcp__lean-ctx__ctx_compose",
+      "mcp__lean-ctx__ctx_expand",
+      "mcp__lean-ctx__ctx_glob",
+      "mcp__lean-ctx__ctx_patch",
+      "mcp__lean-ctx__ctx_read",
+      "mcp__lean-ctx__ctx_search",
+      "mcp__lean-ctx__ctx_session",
+      "mcp__lean-ctx__ctx_shell",
+      "mcp__lean-ctx__ctx_tree",
+      "mcp__lean-ctx__ctx_overview",
+      "mcp__lean-ctx__ctx_plan",
+      "mcp__lean-ctx__ctx_metrics",
+      "mcp__lean-ctx__ctx_compress",
+      "mcp__lean-ctx__ctx_knowledge",
+      "mcp__lean-ctx__ctx_graph",
+      "mcp__lean-ctx__ctx_retrieve",
+      "mcp__lean-ctx__ctx_provider"
+    ],
+    "deny": [
+      "Grep",
+      "Glob"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "skillOverrides": {
+    "animation-vocabulary": "off",
+    "emil-design-eng": "off",
+    "gofmt": "off",
+    "no-ai-slop": "off",
+    "supabase": "off",
+    "supabase-postgres-best-practices": "off",
+    "sync-memories": "off",
+    "update-gitignore": "off",
+    "xcode-project-setup": "off"
   },
   "hooks": {
-    "PostToolUse": [
+    "Notification": [
       {
         "hooks": [
           {
-            "command": "file=$(echo \"$CLAUDE_TOOL_INPUT\" | python3 -c \"import json,sys,os; d=json.load(sys.stdin); f=d.get('file_path',''); print(f) if f else None\"); case \"$file\" in *.sh) command -v shellcheck >/dev/null 2>&1 && shellcheck \"$file\" 2>&1 ;; *.zsh) zsh -n \"$file\" 2>&1 ;; esac",
-            "timeout": 10,
-            "type": "command"
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
           }
-        ],
-        "matcher": "Edit|Write"
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|mcp__lean-ctx__ctx_edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "file=$(echo \"$CLAUDE_TOOL_INPUT\" | python3 -c \"import json,sys,os; d=json.load(sys.stdin); f=d.get('file_path',''); print(f) if f else None\"); case \"$file\" in *.sh) command -v shellcheck >/dev/null 2>&1 && shellcheck \"$file\" 2>&1 ;; *.zsh) zsh -n \"$file\" 2>&1 ;; esac",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "lean-ctx hook observe"
+          }
+        ]
       },
       {
         "hooks": [
           {
-            "command": "lean-ctx hook observe",
-            "type": "command"
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
           }
-        ],
-        "matcher": ".*"
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/lean-ctx hook read-dedup"
+          }
+        ]
       }
     ],
     "PreCompact": [
       {
+        "matcher": ".*",
         "hooks": [
           {
-            "command": "lean-ctx hook observe",
-            "type": "command"
+            "type": "command",
+            "command": "lean-ctx hook observe"
           }
-        ],
-        "matcher": ".*"
+        ]
       }
     ],
     "PreToolUse": [
       {
+        "matcher": "Edit|Write|mcp__lean-ctx__ctx_edit",
         "hooks": [
           {
+            "type": "command",
             "command": "file=$(echo \"$CLAUDE_TOOL_INPUT\" | python3 -c \"import json,sys,os; d=json.load(sys.stdin); f=d.get('file_path',''); print(os.path.expanduser(f)) if f else None\"); home=$(eval echo ~); case \"$file\" in \"$home/.zsh\"*|\"$home/.zshrc\"*|\"$home/.zshenv\"*|\"$home/.zprofile\"*|\"$home/.zshrc.local\"*|\"$home/.zshenv.local\"*) echo '{\"decision\":\"deny\",\"reason\":\"Edit the dotfiles repo, not $HOME directly. Path: .dotfiles/.zsh/ or root config files.\"}'; exit 2 ;; esac",
-            "timeout": 5,
-            "type": "command"
+            "timeout": 5
           }
-        ],
-        "matcher": "Edit|Write"
+        ]
       },
       {
         "hooks": [
           {
-            "command": "lean-ctx hook rewrite",
-            "type": "command"
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
           }
-        ],
-        "matcher": "Bash|bash"
+        ]
       },
       {
+        "matcher": "Bash|bash",
         "hooks": [
           {
-            "command": "lean-ctx hook redirect",
-            "type": "command"
+            "type": "command",
+            "command": "/opt/homebrew/bin/lean-ctx hook rewrite"
           }
-        ],
-        "matcher": "Read|read|ReadFile|read_file|View|view|Grep|grep|Search|search|ListFiles|list_files|ListDirectory|list_directory"
+        ]
+      },
+      {
+        "matcher": "Read|read|ReadFile|read_file|View|view|Grep|grep|Search|search|ListFiles|list_files|ListDirectory|list_directory|Glob|glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/opt/homebrew/bin/lean-ctx hook redirect"
+          }
+        ]
       }
     ],
     "SessionEnd": [
       {
+        "matcher": ".*",
         "hooks": [
           {
-            "command": "lean-ctx hook observe",
-            "type": "command"
+            "type": "command",
+            "command": "lean-ctx hook observe"
           }
-        ],
-        "matcher": ".*"
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
       }
     ],
     "SessionStart": [
       {
+        "matcher": ".*",
         "hooks": [
           {
-            "command": "lean-ctx hook observe",
-            "type": "command"
+            "type": "command",
+            "command": "lean-ctx hook observe"
           }
-        ],
-        "matcher": ".*"
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
       }
     ],
     "Stop": [
       {
+        "matcher": ".*",
         "hooks": [
           {
-            "command": "lean-ctx hook observe",
-            "type": "command"
+            "type": "command",
+            "command": "lean-ctx hook observe"
           }
-        ],
-        "matcher": ".*"
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
       {
+        "matcher": ".*",
         "hooks": [
           {
-            "command": "lean-ctx hook observe",
-            "type": "command"
+            "type": "command",
+            "command": "lean-ctx hook observe"
           }
-        ],
-        "matcher": ".*"
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/lumedina/.config/iterm2/cc-status"
+          }
+        ]
       }
     ]
   },
-  "model": "sonnet",
-  "skipDangerousModePermissionPrompt": true,
   "statusLine": {
-    "command": "ccstatusline",
-    "padding": 0,
-    "refreshInterval": 10,
-    "type": "command"
+    "type": "command",
+    "command": "ccstatusline"
+  },
+  "enabledPlugins": {
+    "caveman@caveman": true,
+    "compound-engineering@compound-engineering-plugin": true,
+    "humanizer@humanizer": true,
+    "interfaces@interfaces": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "caveman": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/caveman"
+      }
+    },
+    "compound-engineering-plugin": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/EveryInc/every-marketplace.git"
+      }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
+    },
+    "icon-composer": {
+      "source": {
+        "source": "github",
+        "repo": "giginet/apple-icon-composer-skill"
+      }
+    },
+    "interfaces": {
+      "source": {
+        "source": "github",
+        "repo": "jakubkrehel/skills"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "understand-anything": {
+      "source": {
+        "source": "github",
+        "repo": "Egonex-AI/Understand-Anything"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": "auto"
+    }
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(xcodegen generate)",
+      "Bash(xcodebuild:*) in /Users/lumedina/Documents/Projects/mbgc-ios",
+      "Bash(swiftlint:*) in /Users/lumedina/Documents/Projects/mbgc-ios"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Private — LuisMedinaG/mbgc-ios (github.com:LuisMedinaG/mbgc-ios.git)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: BGG_TOKEN referenced as a CI secret name (value not gathered); local .env / Secrets.xcconfig files gitignored (datadump/.env, .env, .env.*)",
+      "**Default / protected branches**: main (default); no classic branch protection listed, rulesets not queryable here — do not assume unprotected",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (LuisMedinaG/mbgc-ios) and its origin remote only — no additional orgs configured",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: pub-b925358b01fb4d118e27a6bf46060449.r2.dev (config-derived — not a confirmed upload destination; uploads of local data still require confirmation)",
+      "**Key internal services**: api.geekdo.com and boardgamegeek.com (BoardGameGeek public API, contacted during this project's transcripts)",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env, datadump/.env, Secrets.xcconfig — local credential files; BGG_TOKEN CI secret — keep out of commits, logs, and shared output; share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: iOS software development (SwiftUI/SwiftData) on the mbgc-ios project",
+      "**Trusted repo**: /Users/lumedina/Documents/Projects/mbgc-ios (github.com:LuisMedinaG/mbgc-ios.git) — private repo, confidential material OK to commit here but secrets/credentials are never cleared by visibility",
+      "**Org-specific CLIs**: xcodebuild, xcodegen, omniroute, swiftlint, acai (spec-driven dev CLI, @acai.sh/cli) — routine under this repo",
+      "**Routine under this repo**: acai push/spec workflows, xcodegen generate, xcodebuild/xcrun simulator builds and tests scoped to this project"
+    ]
   }
 }

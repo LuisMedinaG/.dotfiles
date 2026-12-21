@@ -28,3 +28,39 @@ source_if_exists ~/.zshrc.local
 if [[ "${ZPROF:-0}" == 1 ]]; then
   zprof | head -30
 fi
+
+# Added by MiniMax Code
+export PATH="/Users/lumedina/.mavis/bin:$PATH"
+
+# lean-ctx shell hook — begin
+if [ -f "/Users/lumedina/.config/lean-ctx/shell-hook.zsh" ]; then
+. "/Users/lumedina/.config/lean-ctx/shell-hook.zsh"
+fi
+# lean-ctx shell hook — end
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
+
+# >>> lean-ctx agent aliases >>>
+alias claude='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" claude'
+alias codebuddy='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" codebuddy'
+alias codex='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" codex'
+alias gemini='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" gemini'
+# <<< lean-ctx agent aliases <<<
+
+# >>> lean-ctx proxy env >>>
+# ANTHROPIC_BASE_URL omitted: Claude Pro/Max subscription authenticates against api.anthropic.com directly (set ANTHROPIC_API_KEY to route Claude through the proxy)
+export OPENAI_BASE_URL="http://127.0.0.1:4444/v1"
+export GEMINI_API_BASE_URL="http://127.0.0.1:4444"
+export GROK_CLI_CHAT_PROXY_BASE_URL="http://127.0.0.1:4444/providers/grok-chat/v1"
+# Command Code omitted (no ~/.commandcode auth — run `cmd login` or set COMMAND_CODE_API_KEY)
+# <<< lean-ctx proxy env <<<
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/lumedina/.local/bin:$PATH"
