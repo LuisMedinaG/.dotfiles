@@ -160,14 +160,14 @@ Put anything machine-specific in `.local` files — sourced automatically, never
 
 Meh = Caps Lock held (`⌃⌥⇧`). Tap = Escape. Rules live in `.config/karabiner-config/src/index.ts`.
 
-Current direct keys: `c` Claude, `d` Codex (ChatGPT app), `g` Chrome, `i` iTerm, `s` Simulator, `v` VS Code, `w` WhatsApp, `x` Xcode.
+Current direct keys: `c` Claude, `d` Codex (ChatGPT app), `g` Chrome, `i` iTerm, `s` Simulator, `v` VS Code, `w` WhatsApp, `x` Xcode, `1`–`3` recent apps.
 `Meh + o`, then a key, opens the same apps. There `d` runs the Codex CLI in iTerm, and `f` opens Finder.
 `Meh + f` is free for Homerow. Do not map it.
 Other leader groups: `l` links (`src/links.json`), `r` Raycast, `,` settings, `u` system.
 
 To add a shortcut:
 
-1. Edit `src/index.ts`. Direct key: `createAppQuickAccessRules`. Leader key: the `o` mapping in `createLeaderKeyRule`.
+1. Edit `src/index.ts`. Direct key: `createAppQuickAccessRules`. Leader key: the `o` mapping in `createLeaderKeyRule`. A new app also needs its bundle id in `BUNDLE_IDS` (`src/utils.ts`). Get it with `osascript -e 'id of app "Name"'`.
 2. Check that the key is free. A direct key must not match a leader group key (`o l r , u`).
 3. Run `npm run validate` in `.config/karabiner-config/`. It lints, formats, and writes `~/.config/karabiner/karabiner.json`.
 4. Press the key to test it.

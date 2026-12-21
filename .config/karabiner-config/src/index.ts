@@ -15,6 +15,8 @@ import {
   ToEvent,
   withCondition,
   ifVar,
+  ifExpression,
+  toSetVarExpression,
   withMapper,
   FromKeyParam,
 } from 'karabiner.ts';
@@ -64,11 +66,17 @@ const MODIFIER_KEYS = [
   'right_shift',
   'fn',
 ] as const;
+const QUIT_WINDOW_MS = 300;
 // Leader hint hides after this. The leader stays active until the next key.
 const LEADER_HINT_MS = 10_000;
 
 function main() {
-  const rules = [createMehKeyRule(), createLeaderKeyRule(), createAppQuickAccessRules()];
+  const rules = [
+    createMehKeyRule(),
+    createLeaderKeyRule(),
+    createAppQuickAccessRules(),
+    createQuitGuardRule(),
+  ];
 
   const parameters = {
     // How long to hold before "held down" behavior starts (modifiers activate)
@@ -102,6 +110,19 @@ function createAppQuickAccessRules() {
       map(2, 'Meh').to(toRecentApp(2)),
       map(3, 'Meh').to(toRecentApp(3)),
     ]),
+  ]);
+}
+
+// Cmd+Q quits only on a second press within QUIT_WINDOW_MS. A single press does nothing.
+function createQuitGuardRule() {
+  const expiry = 'command_q_expiration';
+  return rule('Double Cmd+Q to quit').manipulators([
+    map('q', '⌘', 'any')
+      .to('q', '⌘')
+      .condition(ifExpression(`${expiry} > system.now.milliseconds`)),
+    map('q', '⌘', 'any').to(
+      toSetVarExpression(expiry, { expression: `system.now.milliseconds + ${QUIT_WINDOW_MS}` }),
+    ),
   ]);
 }
 

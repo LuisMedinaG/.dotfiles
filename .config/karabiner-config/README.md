@@ -41,30 +41,34 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 | `Meh + s`   | Simulator           |
 | `Meh + w`   | WhatsApp            |
 | `Meh + x`   | Xcode               |
+| `Meh + 1`–`3` | 1st–3rd most recent app |
+
+Apps open natively (`open_application`), not through a shell. A new app needs a bundle id in `BUNDLE_IDS` in `src/utils.ts`.
+
+### Quit Guard
+
+`⌘Q` quits only when you press it twice within 300 ms. A single press does nothing.
 
 ### Leader Key System
 
-Press `Meh + [category]`, then an action key. A notification shows available actions. Press `⎋`, `␣`, or `⇥` to cancel.
+Press `Meh + [category]`, then an action key. A notification shows available actions for 10 s, and the Caps Lock LED stays on while leader mode is active. Any other key cancels it.
 
 #### `Meh + o` — Applications
 
 | Key | App                 |
 |-----|---------------------|
-| `c` | Cisco Secure Client |
+| `c` | Calendar            |
 | `d` | Codex CLI (iTerm)   |
 | `f` | Finder              |
 | `g` | Google Chrome       |
 | `i` | iTerm               |
-| `l` | Open WebUI          |
 | `n` | Notes               |
-| `o` | Obsidian            |
 | `r` | Reminders           |
 | `s` | Simulator           |
 | `v` | Visual Studio Code  |
 | `w` | WhatsApp            |
 | `x` | Xcode               |
 | `y` | Spotify             |
-| `z` | Zoom.us             |
 | `,` | System Settings     |
 
 #### `Meh + l` — Links
@@ -88,11 +92,9 @@ Defined in `src/links.json`:
 | `a` | Google search all (Codely)     |
 | `c` | Calendar                       |
 | `f` | File search                    |
-| `g` | Fix spelling/grammar (Ollama)  |
 | `k` | Keyboard brightness            |
 | `l` | Copy path                      |
 | `m` | Reminders                      |
-| `n` | Create Obsidian note           |
 | `o` | OCR (Screenocr)                |
 | `q` | Quick add reminder             |
 | `r` | Recent VS Code projects        |
@@ -131,7 +133,7 @@ package.json     Scripts and dependencies
 |----------------------|--------------------------------|
 | `npm run build`      | Generate karabiner.json        |
 | `npm run watch`      | Rebuild on file changes        |
-| `npm run lint`       | ESLint                         |
+| `npm run lint`       | Type check (`tsc --noEmit`)    |
 | `npm run format`     | Prettier                       |
 | `npm run validate`   | lint + format + build          |
 
