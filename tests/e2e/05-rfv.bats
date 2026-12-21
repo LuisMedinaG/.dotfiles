@@ -1,6 +1,6 @@
 #!/usr/bin/env bats
 
-@test "rfv passes the directory as one literal argument on startup and reload" {
+@test "shell-safety.SHELL_SCRIPTS.1: rfv passes the directory as one literal argument on startup and reload" {
   local rfv="$BATS_TEST_DIRNAME/../../.local/bin/rfv"
   local directory="-two words; touch rfv-injected; # ' \$HOME"
   cd "$BATS_TEST_TMPDIR"

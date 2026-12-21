@@ -25,6 +25,7 @@ components:
       2: Zoxide startup uses only complete generated cache files.
       3: Plugin initialization stops when Zinit cannot load and keeps native completion when fzf-tab is unavailable.
       4: Existing Node command aliases do not prevent reloading shell functions.
+      5: Interactive startup stays within the CI startup time budget.
   HUNCH:
     requirements:
       1: Interactive startup loads Hunch when the local Hunch script exists.
@@ -35,3 +36,9 @@ components:
   UPDATES:
     requirements:
       1: The update command shows failures and exits nonzero if any step fails.
+
+constraints:
+  SHELL_SCRIPTS:
+    description: Shell syntax validation.
+    requirements:
+      1: Shell scripts are syntax-checked with the interpreter declared by their shebang.

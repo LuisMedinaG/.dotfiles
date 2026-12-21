@@ -3,6 +3,10 @@
 # Luis Medina's ZSH Configuration
 # Managed with YADM
 
+# shell-safety.STARTUP.5
+# Add optional completions before completion.zsh initializes compinit.
+fpath=(~/.grok/completions/zsh $fpath)
+
 # $ZSH and source_if_exists should be available from .zshenv
 source_if_exists $ZSH/options.zsh
 source_if_exists $ZSH/history.zsh
@@ -39,8 +43,6 @@ fi
 # lean-ctx shell hook — end
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
-fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
 
 # >>> lean-ctx agent aliases >>>

@@ -32,7 +32,7 @@ _mean_startup_ms() {
   echo $(( total_ns / RUNS / 1000000 ))
 }
 
-@test "mean zsh startup time is under ${STARTUP_BUDGET_MS}ms" {
+@test "shell-safety.STARTUP.5: mean zsh startup time is under ${STARTUP_BUDGET_MS}ms" {
   # `date +%s%N` on BSD/macOS prints "<seconds>N" because %N is unsupported.
   # Reject any output containing 'N' or non-digits before measuring.
   if ! command -v date >/dev/null; then
