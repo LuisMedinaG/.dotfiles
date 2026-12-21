@@ -16,6 +16,7 @@ import {
   withCondition,
   ifVar,
   ifExpression,
+  toSetVar,
   toSetVarExpression,
   toKey,
   toNone,
@@ -142,20 +143,30 @@ function createHomeRowModsRule() {
   ] as const;
 
   return rule('Home Row Mods').manipulators(
-    mods.flatMap(([key, modifier]) => [
-      // Typing streak: a plain letter, typed on press, with no tap-hold.
-      map(key, { optional: 'any' }).condition(inStreak).to(key).to(markKeyPress),
-      // No markKeyPress on press: two home-row keys held together must both stay mods.
-      map(key, { optional: 'any' })
-        .toIfAlone([toKey(key, undefined, { halt: true }), markKeyPress])
-        .toIfHeldDown(modifier, undefined, { halt: true })
-        .toDelayedAction(toNone(), toKey(key))
-        .parameters({
-          'basic.to_if_alone_timeout_milliseconds': HRM_HOLD_MS,
-          'basic.to_if_held_down_threshold_milliseconds': HRM_HOLD_MS,
-          'basic.to_delayed_action_delay_milliseconds': HRM_HOLD_MS,
-        }),
-    ]),
+    mods.flatMap(([key, modifier]) => {
+      // Karabiner 17 does not cancel to_if_alone when the next key is another
+      // pending home-row key (it has no output yet). Without this flag, a roll
+      // types the letter twice: once from to_if_canceled, once from to_if_alone.
+      const sentVar = `hrm_${key === ';' ? 'semicolon' : key}_sent`;
+      const notSent = { type: 'variable_if', name: sentVar, value: 0 } as const;
+
+      return [
+        // Typing streak: a plain letter, typed on press, with no tap-hold.
+        // The key goes last in `to`: only the last event stays held (key repeat).
+        map(key, { optional: 'any' }).condition(inStreak).to(markKeyPress).to(key),
+        // No markKeyPress on press: a home-row key held first must still become a mod.
+        map(key, { optional: 'any' })
+          .to(toSetVar(sentVar, 0))
+          .toIfAlone([toKey(key, undefined, { halt: true, conditions: [notSent] }), markKeyPress])
+          .toIfHeldDown(modifier, undefined, { halt: true })
+          .toDelayedAction(toNone(), [toKey(key), toSetVar(sentVar, 1)])
+          .parameters({
+            'basic.to_if_alone_timeout_milliseconds': HRM_HOLD_MS,
+            'basic.to_if_held_down_threshold_milliseconds': HRM_HOLD_MS,
+            'basic.to_delayed_action_delay_milliseconds': HRM_HOLD_MS,
+          }),
+      ];
+    }),
   );
 }
 
@@ -170,11 +181,13 @@ const inStreak = ifExpression(`${STREAK_VAR} > system.now.milliseconds`);
 
 // Must be the last rule. It sees only keys that no earlier rule changed,
 // records the press time, and sends the key unchanged.
+// from_event must be the last `to` event: only the last one stays held, so an
+// earlier position would release ⌘/⇧ at once and break every shortcut.
 function createKeyPressRecorderRule() {
   return rule('Record key press time (home-row streak)').manipulators([
     map({ any: 'key_code', modifiers: { optional: ['any'] } })
-      .toFromEvent()
-      .to(markKeyPress),
+      .to(markKeyPress)
+      .toFromEvent(),
   ]);
 }
 
