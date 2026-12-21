@@ -43,13 +43,10 @@ DOTFILES_PROFILE=linuxbox yadm clone --bootstrap https://github.com/LuisMedinaG/
 
      | Pane | Apps |
      |---|---|
-     | Input Monitoring | Karabiner-Elements, Karabiner-EventViewer, kanata |
-     | Full Disk Access | kanata |
+     | Input Monitoring | Karabiner-Elements, Karabiner-EventViewer |
      | Accessibility | Karabiner-Elements, Homerow, BetterTouchTool, Raycast |
 
-     To add a binary such as kanata, press `⌘⇧G` in the file dialog and paste the path. Or run `open -R $(which kanata)` and drag it in.
-
-   - Run `karabiner-build` and `kanata-reload`.
+   - Run `karabiner-build`.
    - Install Xcode: `mas install 497799835`.
    - Optional macOS defaults: `sh ~/.config/yadm/phases/04-macos.sh`.
 
@@ -132,8 +129,8 @@ yadm alt
 | Neovim | `.config/nvim/init.vim` | inline cheat sheet |
 | tmux | `.config/tmux/` | prefix `Ctrl+B` or `Ctrl+A`, light/dark themes |
 | Git | `.gitconfig` | aliases, rerere |
-| Karabiner | `.config/karabiner-config/` | Meh key and leader keys ([keys](.config/karabiner-config/README.md)) |
-| Kanata | `.config/kanata/` | home-row mods ([details](.config/kanata/README.md)) |
+| Karabiner | `.config/karabiner-config/` | Meh key, leader keys, home-row mods ([keys](.config/karabiner-config/README.md)) |
+| Kanata | `.config/kanata/` | installed but off; Karabiner does home-row mods ([details](.config/kanata/README.md)) |
 | Claude Code | `.claude/` | global `CLAUDE.md`, rules, settings |
 | mackup | `.mackup.cfg`, `.mackup/` | GUI app settings. Backup is local, not in git. |
 | Scripts | `.local/bin/` | `rfv` (fuzzy search), `pre_bootstrap.sh` |

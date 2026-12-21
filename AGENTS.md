@@ -104,7 +104,7 @@ The goal is maximum sharing with minimal divergence. All three environments run 
 | **Package manager** | Homebrew | Homebrew | apt |
 | **Brewfile** | `Brewfile` (full) | `Brewfile.work` (CLI-only) | — (phase 05) |
 | **GUI apps** | VS Code, Chrome, iTerm2, BTT, Homerow, Karabiner, Spaceman, Lunar, Multitouch | none | none |
-| **Keyboard tools** | kanata + karabiner-elements | none | none |
+| **Keyboard tools** | karabiner-elements (kanata installed, off) | none | none |
 | **App backup** | mackup (runs in bootstrap + `update-all`) | none | none |
 | **macOS defaults** | phase 04 (opt-in) | none | none |
 | **Linux packages** | — | — | neovim, zoxide, eza (apt/deb) |
@@ -115,8 +115,8 @@ The goal is maximum sharing with minimal divergence. All three environments run 
 
 Files tracked by yadm that are only meaningful on a personal Mac:
 
-- `.config/kanata/` — home-row mods keyboard daemon
-- `.config/karabiner-config/` — TypeScript → Karabiner JSON build
+- `.config/kanata/` — kanata config, kept but off. Karabiner and kanata cannot both grab the keyboard. Bootstrap must not start kanata.
+- `.config/karabiner-config/` — TypeScript → Karabiner JSON build (Meh, leader, home-row mods)
 - `.config/skhd/.skhdrc` — hotkey daemon
 - `.config/raycast/` — launcher config
 - `.mackup.cfg` + `.mackup/` — app settings backup rules

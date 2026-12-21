@@ -2,7 +2,7 @@
 
 [Kanata](https://github.com/jtroo/kanata) is a cross-platform keyboard remapping daemon. On macOS it runs as a LaunchDaemon (root-level service) to intercept key events system-wide.
 
-> **Note:** Caps Lock / Hyper key is handled by [Karabiner-Elements](../karabiner-config/). Kanata only handles home-row mods and the Fn layer. They can run simultaneously without conflict since they remap different keys.
+> **Status: off.** Home-row mods now live in [Karabiner-Elements](../karabiner-config/). Kanata and Karabiner cannot run at the same time: both grab the keyboard exclusively (`IOHIDDeviceOpen error: exclusive access`), and Karabiner does not read kanata's virtual-keyboard output. Bootstrap does not start kanata. To use it again, quit Karabiner first. Karabiner 17 ships VirtualHIDDevice v8, so you also need kanata 1.13 or later.
 
 ## What it does
 
