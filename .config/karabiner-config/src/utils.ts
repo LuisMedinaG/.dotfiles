@@ -1,4 +1,37 @@
-import { to$, ToEvent } from 'karabiner.ts';
+import { to$, toSleepSystem, ToEvent } from 'karabiner.ts';
+
+// App name -> bundle id. The name `ChatGPT` resolves to the Codex app.
+const BUNDLE_IDS: Record<string, string> = {
+  Calendar: 'com.apple.iCal',
+  ChatGPT: 'com.openai.codex',
+  Claude: 'com.anthropic.claudefordesktop',
+  Finder: 'com.apple.finder',
+  'Google Chrome': 'com.google.Chrome',
+  iTerm: 'com.googlecode.iterm2',
+  Notes: 'com.apple.Notes',
+  Reminders: 'com.apple.reminders',
+  Simulator: 'com.apple.iphonesimulator',
+  Spotify: 'com.spotify.client',
+  'System Settings': 'com.apple.systempreferences',
+  'Visual Studio Code': 'com.microsoft.VSCode',
+  WhatsApp: 'net.whatsapp.WhatsApp',
+  Xcode: 'com.apple.dt.Xcode',
+};
+
+/**
+ * Open or focus an app natively. Unlike shell_command, this does not spawn a
+ * shell, and it does not kill a shell_command that is still running.
+ */
+export function toOpenApp(name: string): ToEvent {
+  const bundle_identifier = BUNDLE_IDS[name];
+  if (!bundle_identifier) throw new Error(`No bundle id for app: ${name}`);
+  return { software_function: { open_application: { bundle_identifier } } };
+}
+
+// karabiner.ts 1.38 has no type for duration_milliseconds (Karabiner-Elements 16.2).
+export function toNotification(id: string, text: string, durationMs: number): ToEvent {
+  return { set_notification_message: { id, text, duration_milliseconds: durationMs } } as ToEvent;
+}
 
 export function raycastExt(name: string) {
   return to$(`open raycast://extensions/${name}`);
@@ -57,7 +90,7 @@ end tell`);
 
 export const systemUtilsActionRegistry: Record<string, ToEvent | ToEvent[]> = {
   sys_clear_notifications: toClearNotifications(),
-  sys_sleep: to$('pmset sleepnow'),
+  sys_sleep: toSleepSystem(),
 };
 
 export function genericStaticAction(actionId: string) {

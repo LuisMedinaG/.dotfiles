@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
-    "karabiner.ts": "^1.37.0",
+    "karabiner.ts": "^1.38.0",
     "prettier": "^2",
     "tsx": "^4",
     "typescript": "^5"

@@ -9,7 +9,6 @@ import {
   map,
   rule,
   writeToProfile,
-  toApp,
   toUnsetVar,
   toRemoveNotificationMessage,
   to$,
@@ -20,7 +19,14 @@ import {
   FromKeyParam,
 } from 'karabiner.ts';
 
-import { genericStaticAction, raycastExt, toCodex, toSystemSetting } from './utils';
+import {
+  genericStaticAction,
+  raycastExt,
+  toCodex,
+  toNotification,
+  toOpenApp,
+  toSystemSetting,
+} from './utils';
 import type { CategoryMapping } from './types';
 
 import linksData from './links.json';
@@ -45,6 +51,19 @@ const CODEX = 'Codex CLI';
 // Karabiner parameter thresholds (milliseconds)
 const HELD_DOWN_THRESHOLD_MS = 75;
 const ALONE_TIMEOUT_MS = 150;
+const MODIFIER_KEYS = [
+  'left_command',
+  'left_control',
+  'left_option',
+  'left_shift',
+  'right_command',
+  'right_control',
+  'right_option',
+  'right_shift',
+  'fn',
+] as const;
+// Leader hint hides after this. The leader stays active until the next key.
+const LEADER_HINT_MS = 10_000;
 
 function main() {
   const rules = [createMehKeyRule(), createLeaderKeyRule(), createAppQuickAccessRules()];
@@ -69,14 +88,14 @@ function createMehKeyRule() {
 function createAppQuickAccessRules() {
   return rule('App Quick Access').manipulators([
     withCondition(ifVar(LEADER_VAR, 0))([
-      map('g', 'Meh').to(toApp('Google Chrome')),
-      map('v', 'Meh').to(toApp('Visual Studio Code')),
-      map('i', 'Meh').to(toApp('iTerm')),
-      map('c', 'Meh').to(toApp('Claude')),
-      map('d', 'Meh').to(toApp('ChatGPT')),
-      map('s', 'Meh').to(toApp('Simulator')),
-      map('w', 'Meh').to(toApp('WhatsApp')),
-      map('x', 'Meh').to(toApp('Xcode')),
+      map('g', 'Meh').to(toOpenApp('Google Chrome')),
+      map('v', 'Meh').to(toOpenApp('Visual Studio Code')),
+      map('i', 'Meh').to(toOpenApp('iTerm')),
+      map('c', 'Meh').to(toOpenApp('Claude')),
+      map('d', 'Meh').to(toOpenApp('ChatGPT')),
+      map('s', 'Meh').to(toOpenApp('Simulator')),
+      map('w', 'Meh').to(toOpenApp('WhatsApp')),
+      map('x', 'Meh').to(toOpenApp('Xcode')),
     ]),
   ]);
 }
@@ -102,7 +121,7 @@ function createLeaderKeyRule() {
         x: 'Xcode',
         ',': 'System Settings',
       },
-      action: app => (app === CODEX ? toCodex() : toApp(app)),
+      action: app => (app === CODEX ? toCodex() : toOpenApp(app)),
     },
     l: {
       name: 'Link',
@@ -183,16 +202,11 @@ function createLeaderSystem(varName: string, mappings: CategoryMapping, escapeAc
 
         return map(key, 'Meh')
           .toVar(varName, key)
-          .toNotificationMessage(varName, `${category.name}:\n  ${hint}`);
+          .to(toNotification(varName, `${category.name}:\n  ${hint}`, LEADER_HINT_MS));
       }),
     ),
 
-    // Part 2: Escape from any active Leader Mode (Category State -> Inactive)
-    withCondition(ifVar(varName, 0).unless())([
-      withMapper(['⎋', '␣', '⇥'])(keyToMap => map(keyToMap).to(escapeActions)),
-    ]),
-
-    // Part 3: Execute Action in Leader Sub-mode (Category State -> Action -> Inactive)
+    // Part 2: Execute Action in Leader Sub-mode (Category State -> Action -> Inactive)
     // This part handles the second key press after a leader sub-mode is active.
     // It iterates through each category. If the varName matches the categoryKey,
     // it maps the subKeys of that category to their respective actions.
@@ -211,6 +225,14 @@ function createLeaderSystem(varName: string, mappings: CategoryMapping, escapeAc
         }),
       );
     }),
+
+    // Part 3: Any other key exits leader mode and is swallowed (Category State -> Inactive).
+    // Must come after Part 2: the first matching manipulator wins.
+    // Modifier keys pass through, so a held modifier does not exit leader mode.
+    withCondition(ifVar(varName, 0).unless())([
+      withMapper(MODIFIER_KEYS)(k => map(k, { optional: 'any' }).to(k)),
+      map({ any: 'key_code', modifiers: { optional: ['any'] } }).to(escapeActions),
+    ]),
   ]);
 }
 
