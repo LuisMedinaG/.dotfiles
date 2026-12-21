@@ -123,3 +123,15 @@ EOF
   run sh "$PHASES_DIR/03-shell.sh"
   [ "$status" -eq 0 ]
 }
+
+@test "shell-safety.RUST.1: phase 03 bootstraps Rust when absent" {
+  run grep -F 'curl --proto' "$PHASES_DIR/03-shell.sh"
+  [ "$status" -eq 0 ]
+  run grep -F 'sh -s -- -y --no-modify-path' "$PHASES_DIR/03-shell.sh"
+  [ "$status" -eq 0 ]
+}
+
+@test "shell-safety.RUST.2: zshenv exposes the cargo bin directory" {
+  run grep -F 'export PATH="$HOME/.cargo/bin:$PATH"' "$BATS_TEST_DIRNAME/../../.zshenv"
+  [ "$status" -eq 0 ]
+}

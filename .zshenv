@@ -53,5 +53,12 @@ if [ -z "$HOMEBREW_PREFIX" ]; then
   unset _brew_bin
 fi
 
+# Rust toolchain
+# shell-safety.RUST.2
+case ":$PATH:" in
+  *":$HOME/.cargo/bin:"*) ;;
+  *) export PATH="$HOME/.cargo/bin:$PATH" ;;
+esac
+
 # Local config
 source_if_exists ~/.zshenv.local

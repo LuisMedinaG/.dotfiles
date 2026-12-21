@@ -12,8 +12,12 @@
 #   so only the inner command's stdout makes it into $output.
 
 setup() {
-  load "${BATS_SUPPORT_PATH}/load.bash" 2>/dev/null || true
-  load "${BATS_ASSERT_PATH}/load.bash"  2>/dev/null || true
+  if [ -n "${BATS_SUPPORT_PATH:-}" ]; then
+    load "${BATS_SUPPORT_PATH}/load.bash" 2>/dev/null || true
+  fi
+  if [ -n "${BATS_ASSERT_PATH:-}" ]; then
+    load "${BATS_ASSERT_PATH}/load.bash" 2>/dev/null || true
+  fi
 }
 
 # Run a zsh command interactively and capture only its stdout.
@@ -61,4 +65,9 @@ _zsh_stdout() {
   run bash -c 'zsh -i -c "echo ok" 2>/dev/null'
   [ "$status" -eq 0 ]
   [ "$output" = "ok" ]
+}
+
+@test "shell-safety.HUNCH.1: .zshrc loads Hunch when present" {
+  run grep -F 'source_if_exists ~/.local/share/hunch/hunch.zsh' "${PWD}/.zshrc"
+  [ "$status" -eq 0 ]
 }

@@ -15,6 +15,10 @@ source_if_exists $ZSH/prompt.zsh
 source_if_exists $ZSH/tools/fzf.zsh
 source_if_exists $ZSH/plugins/init.zsh
 
+# Hunch shell integration
+# shell-safety.HUNCH.1
+source_if_exists ~/.local/share/hunch/hunch.zsh
+
 # Local overrides (machine-specific aliases, functions, etc.)
 source_if_exists ~/.zshrc.local
 

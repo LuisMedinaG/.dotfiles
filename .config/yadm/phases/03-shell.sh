@@ -30,6 +30,20 @@ mkdir -p "$HOME/.local/state/nvim/undo"   # neovim persistent undo
 mkdir -p "$HOME/.cache/zsh"               # zsh completion cache
 mkdir -p "$HOME/.venv"                    # python virtualenvs
 
+# Install the Rust toolchain without modifying shell startup files.
+# shell-safety.RUST.1
+if ! command -v rustup >/dev/null 2>&1 && ! command -v cargo >/dev/null 2>&1; then
+  if command -v curl >/dev/null 2>&1; then
+    echo "Installing Rust toolchain..."
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+      | sh -s -- -y --no-modify-path
+  else
+    echo "Warning: curl not found, skipping Rust install." >&2
+  fi
+else
+  echo "Rust toolchain already installed."
+fi
+
 if [ "${DOTFILES_PROFILE:-personal}" = "personal" ]; then
   mkdir -p "$HOME/.config/mackup/backup"  # mackup app settings storage
 fi
