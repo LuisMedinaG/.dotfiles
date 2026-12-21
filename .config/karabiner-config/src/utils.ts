@@ -28,6 +28,13 @@ export function toOpenApp(name: string): ToEvent {
   return { software_function: { open_application: { bundle_identifier } } };
 }
 
+/** Focus a recently used app. Only apps opened since Karabiner started count. */
+export function toRecentApp(index: number): ToEvent {
+  return {
+    software_function: { open_application: { frontmost_application_history_index: index } },
+  };
+}
+
 // karabiner.ts 1.38 has no type for set_caps_lock_led (Karabiner-Elements 17.0).
 export function toCapsLockLed(state: 'on' | 'off'): ToEvent {
   return { set_caps_lock_led: state } as unknown as ToEvent;
