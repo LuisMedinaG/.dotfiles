@@ -38,7 +38,7 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 | `d` / `k` | Command |
 | `f` / `j` | Shift |
 
-- A tap shorter than 200 ms types the letter. A hold of 200 ms or longer is the modifier. Hold first, then press the other key.
+- A tap shorter than 150 ms types the letter. A hold of 150 ms or longer is the modifier. Hold first, then press the other key.
 - A home-row key pressed within 150 ms of the last typed key is a plain letter, so fast typing does not misfire.
 - Leader and `Meh + key` mappings win over home-row mods.
 - Tune `HRM_HOLD_MS` and `HRM_STREAK_MS` in `src/index.ts`.

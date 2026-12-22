@@ -71,7 +71,7 @@ const MODIFIER_KEYS = [
 ] as const;
 const QUIT_WINDOW_MS = 300;
 // Home-row key: a shorter press types the letter, a longer hold is the modifier.
-const HRM_HOLD_MS = 200;
+const HRM_HOLD_MS = 150;
 // Home-row key pressed this soon after another key types a plain letter.
 const HRM_STREAK_MS = 150;
 // Leader hint hides after this. The leader stays active until the next key.
