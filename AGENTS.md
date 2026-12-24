@@ -160,7 +160,7 @@ Put anything machine-specific in `.local` files — sourced automatically, never
 
 Meh = Caps Lock held (`⌃⌥⇧`). Tap = Escape. Rules live in `.config/karabiner-config/src/index.ts`.
 
-Current direct keys: `c` Claude, `d` Codex (ChatGPT app), `g` Chrome, `i` iTerm, `s` Simulator, `v` VS Code, `w` WhatsApp, `x` Xcode, `1`–`3` recent apps.
+Current direct keys: `c` Claude, `e` Finder, `g` Chrome, `t` iTerm, `v` VS Code, `w` WhatsApp, `1`–`3` recent apps.
 `Meh + o`, then a key, opens the same apps. There `d` runs the Codex CLI in iTerm, and `f` opens Finder.
 `Meh + f` is free for Homerow. Do not map it.
 Other leader groups: `l` links (`src/links.json`), `r` Raycast, `,` settings, `u` system.

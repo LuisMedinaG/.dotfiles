@@ -113,6 +113,7 @@ function createAppQuickAccessRules() {
       map('t', 'Meh').to(toOpenApp('iTerm')),
       map('c', 'Meh').to(toOpenApp('Claude')),
       map('w', 'Meh').to(toOpenApp('WhatsApp')),
+      map('e', 'Meh').to(toOpenApp('Finder')),
       map(1, 'Meh').to(toRecentApp(1)),
       map(2, 'Meh').to(toRecentApp(2)),
       map(3, 'Meh').to(toRecentApp(3)),

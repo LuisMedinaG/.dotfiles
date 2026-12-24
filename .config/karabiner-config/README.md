@@ -49,12 +49,10 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 |-------------|---------------------|
 | `Meh + g`   | Google Chrome       |
 | `Meh + v`   | Visual Studio Code  |
-| `Meh + i`   | iTerm               |
+| `Meh + t`   | iTerm               |
 | `Meh + c`   | Claude              |
-| `Meh + d`   | ChatGPT (Codex app) |
-| `Meh + s`   | Simulator           |
 | `Meh + w`   | WhatsApp            |
-| `Meh + x`   | Xcode               |
+| `Meh + e`   | Finder              |
 | `Meh + 1`–`3` | 1st–3rd most recent app |
 
 Apps open natively (`open_application`), not through a shell. A new app needs a bundle id in `BUNDLE_IDS` in `src/utils.ts`.
