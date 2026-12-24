@@ -110,12 +110,9 @@ function createAppQuickAccessRules() {
     withCondition(ifVar(LEADER_VAR, 0))([
       map('g', 'Meh').to(toOpenApp('Google Chrome')),
       map('v', 'Meh').to(toOpenApp('Visual Studio Code')),
-      map('i', 'Meh').to(toOpenApp('iTerm')),
+      map('t', 'Meh').to(toOpenApp('iTerm')),
       map('c', 'Meh').to(toOpenApp('Claude')),
-      map('d', 'Meh').to(toOpenApp('ChatGPT')),
-      map('s', 'Meh').to(toOpenApp('Simulator')),
       map('w', 'Meh').to(toOpenApp('WhatsApp')),
-      map('x', 'Meh').to(toOpenApp('Xcode')),
       map(1, 'Meh').to(toRecentApp(1)),
       map(2, 'Meh').to(toRecentApp(2)),
       map(3, 'Meh').to(toRecentApp(3)),
