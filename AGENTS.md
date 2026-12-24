@@ -162,7 +162,7 @@ Meh = Caps Lock held (`⌃⌥⇧`). Tap = Escape. Rules live in `.config/karabin
 
 Current direct keys: `c` Claude, `e` Finder, `g` Chrome, `t` iTerm, `v` VS Code, `w` WhatsApp, `1`–`3` recent apps. Edit them in `QUICK_APPS`.
 `Meh + /` shows a notification with every Meh key. It reads `QUICK_APPS` and the leader groups, so it stays current.
-`Meh + o`, then a key, opens the same apps. There `d` runs the Codex CLI in iTerm, and `f` opens Finder.
+`Meh + o`, then a key, opens an app. `d` opens ChatGPT.
 `Meh + f` is free for Homerow. Do not map it.
 Other leader groups: `l` links (`src/links.json`), `r` Raycast, `,` settings, `u` system.
 
@@ -174,7 +174,7 @@ To add a shortcut:
 4. Press the key to test it.
 5. Update the key tables in `.config/karabiner-config/README.md`.
 
-A shortcut that runs a command uses `to$()` or an AppleScript helper in `src/utils.ts`. See `toCodex`.
+A shortcut that runs a command uses `to$()` or an AppleScript helper in `src/utils.ts`. See `toClearNotifications`.
 
 ## Common Tasks
 

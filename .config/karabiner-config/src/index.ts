@@ -28,7 +28,6 @@ import {
   genericStaticAction,
   raycastExt,
   toCapsLockLed,
-  toCodex,
   toNotification,
   toOpenApp,
   toRecentApp,
@@ -52,8 +51,6 @@ function validateStringMap(data: unknown, label: string): { [key: string]: strin
 // Profile configuration
 const PROFILE_NAME = 'Default';
 const LEADER_VAR = 'leader_mode';
-// Pseudo app name in the leader App map. It runs the Codex CLI in iTerm.
-const CODEX = 'Codex CLI';
 
 // Karabiner parameter thresholds (milliseconds)
 const HELD_DOWN_THRESHOLD_MS = 75;
@@ -228,7 +225,7 @@ function createLeaderKeyRule() {
       mapping: {
         b: 'Bambu Studio',
         c: 'Calendar',
-        d: CODEX,
+        d: 'ChatGPT',
         f: 'Finder',
         i: 'iTerm',
         g: 'Google Chrome',
@@ -241,7 +238,7 @@ function createLeaderKeyRule() {
         x: 'Xcode',
         ',': 'System Settings',
       },
-      action: app => (app === CODEX ? toCodex() : toOpenApp(app)),
+      action: toOpenApp,
     },
     l: {
       name: 'Link',

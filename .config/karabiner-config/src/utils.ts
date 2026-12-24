@@ -1,6 +1,6 @@
 import { to$, toSleepSystem, ToEvent } from 'karabiner.ts';
 
-// App name -> bundle id. The name `ChatGPT` resolves to the Codex app.
+// App name -> bundle id. ChatGPT.app has the bundle id com.openai.codex.
 const BUNDLE_IDS: Record<string, string> = {
   'Bambu Studio': 'com.bambulab.bambu-studio',
   Calendar: 'com.apple.iCal',
@@ -60,15 +60,6 @@ export function toSystemSetting(pane: string) {
 function toAppleScript(script: string) {
   const escapedScript = script.replace(/'/g, "'\\''");
   return to$(`osascript -e '${escapedScript}'`);
-}
-
-/** Open a new iTerm window running the Codex CLI. */
-export function toCodex() {
-  return toAppleScript(`
-tell application "iTerm"
-  activate
-  create window with default profile command "/bin/zsh -ic codex"
-end tell`);
 }
 
 /** @see https://gist.github.com/lancethomps/a5ac103f334b171f70ce2ff983220b4f?permalink_comment_id=4698498#gistcomment-4698498 */

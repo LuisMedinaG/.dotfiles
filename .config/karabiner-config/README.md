@@ -73,7 +73,7 @@ Press `Meh + [category]`, then an action key. A notification shows available act
 |-----|---------------------|
 | `b` | Bambu Studio        |
 | `c` | Calendar            |
-| `d` | Codex CLI (iTerm)   |
+| `d` | ChatGPT             |
 | `f` | Finder              |
 | `g` | Google Chrome       |
 | `i` | iTerm               |
