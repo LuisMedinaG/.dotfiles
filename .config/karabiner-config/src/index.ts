@@ -215,6 +215,7 @@ function createLeaderKeyRule() {
     o: {
       name: 'App',
       mapping: {
+        b: 'Bambu Studio',
         c: 'Calendar',
         d: CODEX,
         f: 'Finder',

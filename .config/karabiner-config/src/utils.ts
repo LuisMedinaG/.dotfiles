@@ -2,6 +2,7 @@ import { to$, toSleepSystem, ToEvent } from 'karabiner.ts';
 
 // App name -> bundle id. The name `ChatGPT` resolves to the Codex app.
 const BUNDLE_IDS: Record<string, string> = {
+  'Bambu Studio': 'com.bambulab.bambu-studio',
   Calendar: 'com.apple.iCal',
   ChatGPT: 'com.openai.codex',
   Claude: 'com.anthropic.claudefordesktop',

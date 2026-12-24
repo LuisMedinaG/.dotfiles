@@ -71,6 +71,7 @@ Press `Meh + [category]`, then an action key. A notification shows available act
 
 | Key | App                 |
 |-----|---------------------|
+| `b` | Bambu Studio        |
 | `c` | Calendar            |
 | `d` | Codex CLI (iTerm)   |
 | `f` | Finder              |
