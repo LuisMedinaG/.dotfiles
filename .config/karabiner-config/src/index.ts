@@ -105,15 +105,28 @@ function createMehKeyRule() {
   ]);
 }
 
+// Meh + key opens the app. Also listed by the Meh + / help.
+const QUICK_APPS: Record<string, string> = {
+  c: 'Claude',
+  e: 'Finder',
+  g: 'Google Chrome',
+  t: 'iTerm',
+  v: 'Visual Studio Code',
+  w: 'WhatsApp',
+};
+
+function formatHelp(mappings: CategoryMapping): string {
+  const leader = Object.entries(mappings).map(([key, c]) => `${key.toUpperCase()}_${c.name} ›`);
+  const apps = Object.entries(QUICK_APPS).map(([key, app]) => `${key.toUpperCase()}_${app}`);
+  return ['Meh +', ...leader, ...apps, '1-3_Recent apps'].join('\n  ');
+}
+
 function createAppQuickAccessRules() {
   return rule('App Quick Access').manipulators([
     withCondition(ifVar(LEADER_VAR, 0))([
-      map('g', 'Meh').to(toOpenApp('Google Chrome')),
-      map('v', 'Meh').to(toOpenApp('Visual Studio Code')),
-      map('t', 'Meh').to(toOpenApp('iTerm')),
-      map('c', 'Meh').to(toOpenApp('Claude')),
-      map('w', 'Meh').to(toOpenApp('WhatsApp')),
-      map('e', 'Meh').to(toOpenApp('Finder')),
+      ...Object.entries(QUICK_APPS).map(([key, app]) =>
+        map(key as FromKeyParam, 'Meh').to(toOpenApp(app)),
+      ),
       map(1, 'Meh').to(toRecentApp(1)),
       map(2, 'Meh').to(toRecentApp(2)),
       map(3, 'Meh').to(toRecentApp(3)),
@@ -302,8 +315,8 @@ function createLeaderSystem(varName: string, mappings: CategoryMapping, escapeAc
     // Maps Hyper + <category_key> (e.g., Hyper + 'o') to set the
     // leader variable directly to the category key (e.g., 'o')
     // and show the relevant sub-options in the notification.
-    withCondition(ifVar(varName, 0))(
-      categoryKeys.map(key => {
+    withCondition(ifVar(varName, 0))([
+      ...categoryKeys.map(key => {
         const category = mappings[key];
         const hint = formatCategoryHint(category.mapping);
 
@@ -312,7 +325,10 @@ function createLeaderSystem(varName: string, mappings: CategoryMapping, escapeAc
           .to(toNotification(varName, `${category.name}:\n  ${hint}`, LEADER_HINT_MS))
           .to(toCapsLockLed('on')); // LED shows leader mode is active
       }),
-    ),
+      // Meh + / (reads as "?"): list every Meh key. It does not enter leader mode, so
+      // the next Meh + key works at once and replaces this notification (same id).
+      map('/', 'Meh').to(toNotification(varName, formatHelp(mappings), LEADER_HINT_MS)),
+    ]),
 
     // Part 2: Execute Action in Leader Sub-mode (Category State -> Action -> Inactive)
     // This part handles the second key press after a leader sub-mode is active.

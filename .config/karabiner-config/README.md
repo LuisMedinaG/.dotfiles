@@ -63,6 +63,8 @@ Apps open natively (`open_application`), not through a shell. A new app needs a 
 
 ### Leader Key System
 
+`Meh + /` (reads as `?`) shows every Meh key: leader groups and quick-access apps.
+
 Press `Meh + [category]`, then an action key. A notification shows available actions for 10 s, and the Caps Lock LED stays on while leader mode is active. Any other key cancels it.
 
 #### `Meh + o` — Applications
