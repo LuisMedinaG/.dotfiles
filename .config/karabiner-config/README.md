@@ -29,6 +29,8 @@ Keyboard customization using [karabiner.ts](https://karabiner.ts.evanliu.dev/), 
 | Hold        | `⌃⌥⇧` (Meh)        |
 | Tap         | `⎋` (Escape)        |
 
+Right `⌘` is also Meh while held. It has no tap action, and it no longer works as `⌘`. Hyper (`⌃⌥⇧⌘`) is Meh plus left `⌘`.
+
 ### Home-Row Mods ([CAGS](https://precondition.github.io/home-row-mods))
 
 | Key | Hold |

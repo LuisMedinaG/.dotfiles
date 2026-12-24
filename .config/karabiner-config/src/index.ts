@@ -99,6 +99,8 @@ function main() {
 function createMehKeyRule() {
   return rule('Meh Key').manipulators([
     map('caps_lock', { optional: 'any' }).toIfHeldDown('‹⌃', ['⌥', '⇧']).toIfAlone('⎋'),
+    // Right ⌘ is a second Meh. No tap action, so Meh is on at once (no hold delay).
+    map('right_command', { optional: 'any' }).to('‹⌃', ['⌥', '⇧']),
   ]);
 }
 

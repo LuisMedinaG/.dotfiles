@@ -158,7 +158,7 @@ Put anything machine-specific in `.local` files — sourced automatically, never
 
 ## Meh Shortcuts (Karabiner)
 
-Meh = Caps Lock held (`⌃⌥⇧`). Tap = Escape. Rules live in `.config/karabiner-config/src/index.ts`.
+Meh = Caps Lock held (`⌃⌥⇧`). Tap = Escape. Right `⌘` held is Meh too. Rules live in `.config/karabiner-config/src/index.ts`.
 
 Current direct keys: `c` Claude, `e` Finder, `g` Chrome, `t` iTerm, `v` VS Code, `w` WhatsApp, `1`–`3` recent apps. Edit them in `QUICK_APPS`.
 `Meh + /` shows a notification with every Meh key. It reads `QUICK_APPS` and the leader groups, so it stays current.
